@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Muskaan 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffc3d5 0%, #ffe5ee 50%, #ffd6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cute floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 8s infinite ease-in-out;
+            opacity: 0.6;
+            filter: drop-shadow(0 2px 4px rgba(255, 105, 180, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-60px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-30px) rotate(3deg);
+            }
+        }
+
+        /* Sparkles effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            box-shadow: 0 0 10px #fff, 0 0 20px #ffb6d9;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slideshow-container {
+            max-width: 900px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4),
+                        0 0 100px rgba(255, 182, 217, 0.3);
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 3px solid rgba(255, 182, 217, 0.5);
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+            text-align: center;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h1 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+            font-weight: 600;
+        }
+
+        .slide p {
+            color: #555;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide em {
+            color: #ff69b4;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff69b4, #ff8dc7);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff8dc7, #ffb6d9);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .slide-counter {
+            color: #ff69b4;
+            font-size: 1.1em;
+            font-weight: 600;
+            background: rgba(255, 182, 217, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        /* Cute decorative elements */
+        .corner-heart {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        .corner-heart.top-left {
+            top: 20px;
+            left: 20px;
+            transform: rotate(-15deg);
+        }
+
+        .corner-heart.top-right {
+            top: 20px;
+            right: 20px;
+            transform: rotate(15deg);
+        }
+
+        .corner-heart.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            transform: rotate(15deg);
+        }
+
+        .corner-heart.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(-15deg);
+        }
+
+        /* Make it more vibrant */
+        .highlight {
+            background: linear-gradient(120deg, #ff69b4, #ff8dc7, #ffb6d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">💖</div>
+    <div class="heart" style="left: 25%; animation-delay: 1s;">💕</div>
+    <div class="heart" style="left: 40%; animation-delay: 2s;">💗</div>
+    <div class="heart" style="left: 55%; animation-delay: 3s;">💖</div>
+    <div class="heart" style="left: 70%; animation-delay: 1.5s;">💕</div>
+    <div class="heart" style="left: 85%; animation-delay: 2.5s;">💗</div>
+    <div class="heart" style="left: 15%; top: 60%; animation-delay: 3.5s;">💖</div>
+    <div class="heart" style="left: 80%; top: 70%; animation-delay: 0.5s;">💕</div>
+
+    <!-- Sparkles -->
+    <div class="sparkle" style="left: 20%; top: 30%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="left: 70%; top: 40%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="left: 50%; top: 20%; animation-delay: 2s;"></div>
+    <div class="sparkle" style="left: 30%; top: 70%; animation-delay: 1.5s;"></div>
+    <div class="sparkle" style="left: 85%; top: 50%; animation-delay: 2.5s;"></div>
+
+    <div class="slideshow-container">
+        <!-- Corner hearts -->
+        <div class="corner-heart top-left">💕</div>
+        <div class="corner-heart top-right">💕</div>
+        <div class="corner-heart bottom-left">💕</div>
+        <div class="corner-heart bottom-right">💕</div>
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1>💕 Hey Muskaan! 💕</h1>
+            <p>Hope you're doing well!</p>
+            <p>So uh... I've been wanting to tell you something for a while now, and I figured Valentine's Day was as good a time as any.</p>
+            <p>Here goes nothing! 💖</p>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h1>⏰ Okay so... 📅</h1>
+            <p>I've literally been sitting on these feelings for <em>13 days</em> now</p>
+            <p>Just waiting for the right moment to actually say something</p>
+            <p>And I guess that moment is <span class="highlight">right now</span> ✨</p>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h1>💝 Valentine's Day and all that 💝</h1>
+            <p>You know how Valentine's Day works right?</p>
+            <p>It's basically when you tell someone they make your heart do that <em>stupid flutter thing</em> 💓</p>
+            <p>Yeah... that's what's happening here 😊</p>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h1>🌟 Us 🌟</h1>
+            <p>From like the first time we talked, I noticed we just <span class="highlight">clicked</span></p>
+            <p>We think the same way about things, laugh at the same stuff, have similar interests</p>
+            <p>That doesn't happen with everyone honestly 🎵</p>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h1>✨ Getting to know you ✨</h1>
+            <p>Talking to you has been really <span class="highlight">nice</span></p>
+            <p>Like every conversation is just... easy? And fun 💫</p>
+            <p>I'd really like to keep that going</p>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h1>✨ When we met ✨</h1>
+            <p>Meeting you kinda caught me off guard tbh</p>
+            <p>All the times we've talked, joked around, just vibed together...</p>
+            <p>It's meant a lot more to me than you probably know 🌈</p>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h1>😄 Quick reality check 😄</h1>
+            <p>Okay yeah I know this whole slideshow thing is <em>extra as hell</em> 🎨</p>
+            <p>But if I'm gonna do this I might as well go all out right?</p>
+            <p>(definitely got carried away but whatever lol) 😅</p>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h1>💭 What I'm trying to say 💭</h1>
+            <p>Look...</p>
+            <p>You're really <em>cool</em> Muskaan</p>
+            <p>And I'd like to be the reason you smile more 😊💕</p>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <h1>🌹 What I'm hoping for 🌹</h1>
+            <p>So here's the thing:</p>
+            <p>I'm hoping maybe you feel even a <em>little bit</em> of what I'm feeling</p>
+            <p>And that you'd want to see where this <span class="highlight">goes</span> 💖</p>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <h1>🎯 Almost there... 🎯</h1>
+            <p>I can hear you thinking</p>
+            <p><em>"is he actually gonna ask or is this just gonna keep going forever"</em> 😄</p>
+            <p>Next slide I promise!</p>
+            <p>(building suspense lol) 💝</p>
+        </div>
+
+        <!-- Slide 11 - Final -->
+        <div class="slide">
+            <h1>💖 So... 💖</h1>
+            <p style="font-size: 1.5em; margin: 30px 0;">Muskaan, <span class="highlight">will you be my Valentine?</span> 🌹</p>
+            <p>If yes (really hoping it's yes 🤞) just hit me up on Discord</p>
+            <p style="margin-top: 30px; font-size: 1.2em;">Either way, thanks for being you ✨</p>
+            <p style="font-size: 2em; margin-top: 20px;">💕💖💗💝💕</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button onclick="changeSlide(-1)">← Previous</button>
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">11</span>
+            </div>
+            <button onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            
+            currentSlide = (n + totalSlides) % totalSlides;
+            
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Auto fullscreen on load
+        window.addEventListener('load', function() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(err => {
+                    console.log('Fullscreen not available or denied by user');
+                });
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        });
+
+        // Create more dynamic sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        setInterval(createSparkle, 2000);
+    </script>
+</body>
+</html>
